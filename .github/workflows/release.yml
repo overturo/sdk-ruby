@@ -41,9 +41,22 @@ jobs:
       - name: First version — not published by this run
         if: vars.OVERTURO_PUBLISH == ''
         run: echo "::notice::OVERTURO_PUBLISH is not set on this repository; the build is kept as a run artefact."
+      # The exchange is done by hand: RubyGems creates a gem through a pending
+      # trusted publisher only when the exchange asserts the account that will
+      # own it (`owner`: the account's id or handle, from the repository
+      # variable RUBYGEMS_OWNER), and no release of the registry's own
+      # credentials action sends that parameter. The key lives fifteen
+      # minutes and is masked.
       - name: Credentials
         if: vars.OVERTURO_PUBLISH != ''
-        uses: rubygems/configure-rubygems-credentials@v1.0.0
+        env:
+          RUBYGEMS_OWNER: ${{ vars.RUBYGEMS_OWNER }}
+        run: |
+          jwt="$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=rubygems.org" | jq -r .value)"
+          body="$(jq -cn --arg jwt "$jwt" --arg owner "$RUBYGEMS_OWNER" '{jwt: $jwt} + (if $owner == "" then {} else {owner: $owner} end)')"
+          key="$(curl -sSf -X POST https://rubygems.org/api/v1/oidc/trusted_publisher/exchange_token -H "Content-Type: application/json" -H "Accept: application/json" -d "$body" | jq -r .rubygems_api_key)"
+          echo "::add-mask::$key"
+          echo "GEM_HOST_API_KEY=$key" >> "$GITHUB_ENV"
       - name: Publish
         if: vars.OVERTURO_PUBLISH != ''
         run: |

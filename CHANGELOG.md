@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.2] - 2026-11-15
+
+### Changed
+
+- The release workflow exchanges its identity token for the push credential itself and names the RubyGems.org account that owns the gem, which the registry requires before a pending trusted publisher may create a new gem. No API change; 0.7.1 was never on the registry.
+
 ## [0.7.1] - 2026-10-26
 
 ### Changed

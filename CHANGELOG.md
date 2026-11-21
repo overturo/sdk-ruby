@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.3] - 2026-11-21
+
+### Changed
+
+- `Decisions#discover` documents `languages`: the languages a flow can be shown in, each named in itself; a requested locale selects among them. The response already carries it. Vendored corpus refreshed. No API change.
+
 ## [0.7.2] - 2026-11-15
 
 ### Changed

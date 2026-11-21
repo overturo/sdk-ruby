@@ -8,7 +8,9 @@ module Overturo
       # 189 — pre-flight disclosure discovery. Returns what the decision screen
       # would present for a consent flow (purposes, fields, steps, the action
       # label, expiry, application branding) BEFORE any session exists, in public
-      # vocabulary and the requested locale.
+      # vocabulary and the requested locale. `languages` lists the languages the
+      # flow can be shown in, each named in itself; a requested locale selects
+      # among them, and a flow is never shown in another.
       #
       # Publishable-key authenticated: the publishable key (pk_live_… / pk_test_…)
       # is an embed-safe, per-application credential passed EXPLICITLY per call

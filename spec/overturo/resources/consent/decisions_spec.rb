@@ -29,6 +29,7 @@ RSpec.describe Overturo::Resources::Consent::Decisions do
       expect(result.schema).to eq("overturo-disclosure/1")
       expect(result.flow.kind).to eq("consent")
       expect(result.application.primary_color).to eq("#0b5fff")
+      expect(result.application.label_color).to eq("#ffffff")
       expect(result.expiry.consent_duration_days).to eq(365)
       expect(result.locale.fallback).to eq("en")
       purpose = result.purposes.find { |p| p.name == "care_reminders" }

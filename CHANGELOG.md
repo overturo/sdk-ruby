@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.4] - 2026-11-22
+
+### Changed
+
+- The discovery result's application carries `label_color` beside `primary_color`: the label colour (white or near-black) that reads on the brand colour, for a button an integrator draws in it. The response already carries it. Vendored corpus refreshed. No API change.
+
 ## [0.7.3] - 2026-11-21
 
 ### Changed

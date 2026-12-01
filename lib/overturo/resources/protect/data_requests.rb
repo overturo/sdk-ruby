@@ -9,8 +9,9 @@ module Overturo
         include ApiOperations::List
 
         RESOURCE_PATH = "/data_requests"
-        OBJECT_KEY = "data_request"
-        LIST_KEY = "data_requests"
+        # The API's envelope keys (DsarRequestEnvelope / DsarRequestList).
+        OBJECT_KEY = "dsar_request"
+        LIST_KEY = "dsar_requests"
       end
     end
   end

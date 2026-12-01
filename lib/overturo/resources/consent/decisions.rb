@@ -10,7 +10,10 @@ module Overturo
       # label, expiry, application branding) BEFORE any session exists, in public
       # vocabulary and the requested locale. `languages` lists the languages the
       # flow can be shown in, each named in itself; a requested locale selects
-      # among them, and a flow is never shown in another.
+      # among them, and a flow is never shown in another. A flow that asks the
+      # person to prove something from their wallet before the consent carries
+      # `wallet_proof`: the credential types and the claim names asked for; such
+      # a flow is walked on its hosted page, not in an embedded frame.
       #
       # Publishable-key authenticated: the publishable key (pk_live_… / pk_test_…)
       # is an embed-safe, per-application credential passed EXPLICITLY per call

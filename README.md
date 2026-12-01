@@ -1,5 +1,5 @@
 > **Release mirror.** This repository is a read-only snapshot of
-> `overturo` 0.7.4, published from Overturo's main
+> `overturo` 0.7.5, published from Overturo's main
 > development repository. Issues and pull requests are welcome here; accepted
 > changes are ported upstream and appear in the next release snapshot.
 > Security reports: see [SECURITY.md](./SECURITY.md).
@@ -8,7 +8,7 @@
 
 **Documentation:** <https://overturo.com/developers/sdks> · **API reference:** <https://overturo.com/developers/openapi>
 
-Ruby client for the [Overturo](https://overturo.com) personal data identity platform API.
+Ruby client for the [Overturo](https://overturo.com) API — the trust conductor.
 
 ## Installation
 

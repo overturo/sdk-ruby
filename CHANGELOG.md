@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.5] - 2026-12-01
+
+### Fixed
+
+- `client.protect.data_requests`: `list` returned an empty list, and `create` and `retrieve` returned the response's envelope instead of the request. They now read the keys the API answers with (`dsar_request`, `dsar_requests`).
+
+### Changed
+
+- `Decisions#discover` documents `wallet_proof`: what a flow asks a person to prove from their wallet before the consent (the credential types and the claim names asked for). Present only for a flow that asks for such a proof; a flow that does is walked on its hosted page, not in an embedded frame. The response already carries it. No API change.
+- The README describes Overturo as the trust conductor.
+- Vendored corpus refreshed: the flow disclosures of a flow that asks for a wallet proof, and the recordings of the platform's later changes.
+- The development lockfile takes addressable 2.10.0 (a test dependency, through webmock); the gem's own dependencies are unchanged.
+
 ## [0.7.4] - 2026-11-22
 
 ### Changed

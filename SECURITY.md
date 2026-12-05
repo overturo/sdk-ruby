@@ -2,7 +2,7 @@
 
 ## Supported version
 
-The latest release snapshot in this repository (0.7.5) is supported.
+The latest release snapshot in this repository (0.8.0) is supported.
 Older snapshots receive no fixes; upgrade to the latest release.
 
 ## Reporting a vulnerability

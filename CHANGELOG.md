@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.0] - 2026-12-05
+
+### Added
+
+- `client.agree.agreements.send_for_signature(...)`: make an agreement and send it for signature in one call. It takes the title, the text and key terms, its language and whole translations, the signers by address (each with their name, both parts or neither), what each signer proves before signing (`signer_requirements`), a deadline and a quorum among the signers. Each signer is emailed the way to sign, with your brand, unless you pass `tell_signers: false`. The result lists each signer asked with their reference (open it from your page with the browser SDK's `signing.open`) and the address where they sign. Your server's credential only: an application's key, or an account's token with `application_id`.
+- `client.agree.agreements.send_existing_for_signature(id, ...)`: send an agreement your organisation already made. A signer already asked is not asked again (`already_asked`).
+
+### Changed
+
+- Vendored corpus refreshed: the two sending calls' recordings, and every recording under the published description's new digest.
+
 ## [0.7.5] - 2026-12-01
 
 ### Fixed

@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    overturo (0.7.5)
+    overturo (0.8.0)
 
 GEM
   remote: https://rubygems.org/

@@ -4,7 +4,7 @@ module Overturo
   module Resources
     module Comply
       # Read your residency posture: a per-country map of
-      # where your subjects' data is stored, the disclosure ledger, and an
+      # your subjects' data by legal home, the disclosure ledger, and an
       # assurance status. Export a signed Proof of Residency. Singleton (no id).
       class ResidencyPosture < ApiResource
         RESOURCE_PATH = "/residency_posture"

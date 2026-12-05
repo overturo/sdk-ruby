@@ -57,6 +57,11 @@
       "resource": "Overturo::Resources::Agree::Agreements"
     },
     {
+      "method": "POST",
+      "path": "/api/v1/agreements/send_for_signature",
+      "resource": "Overturo::Resources::Agree::Agreements"
+    },
+    {
       "method": "GET",
       "path": "/api/v1/agreements/{id}",
       "resource": "Overturo::Resources::Agree::Agreements"
@@ -69,6 +74,11 @@
     {
       "method": "POST",
       "path": "/api/v1/agreements/{id}/counter",
+      "resource": "Overturo::Resources::Agree::Agreements"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agreements/{id}/send_for_signature",
       "resource": "Overturo::Resources::Agree::Agreements"
     },
     {

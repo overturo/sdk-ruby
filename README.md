@@ -1,5 +1,5 @@
 > **Release mirror.** This repository is a read-only snapshot of
-> `overturo` 0.7.5, published from Overturo's main
+> `overturo` 0.8.0, published from Overturo's main
 > development repository. Issues and pull requests are welcome here; accepted
 > changes are ported upstream and appear in the next release snapshot.
 > Security reports: see [SECURITY.md](./SECURITY.md).
@@ -150,6 +150,13 @@ score.score     # => 0.85
 vouches = client.verify.vouches.received(claim: "identity_verified")
 vouches.data    # => [OverturoObject, ...]
 
+# Send an agreement for signature: each signer by address, emailed the way to sign
+sent = client.agree.agreements.send_for_signature(
+  application_id: "tp_…", title: "Tenancy agreement", text: "Between the landlord and the tenant.",
+  signers: [{email: "camille@example.com", given_name: "Camille", family_name: "Renaud"}]
+)
+sent.signers.first.reference # open it from your page with the browser SDK's signing.open
+
 # Agreement negotiation
 client.agree.agreements.propose(title: "Data sharing", counterparty_id: "usr_2")
 client.agree.agreements.accept("agr_1")
@@ -262,7 +269,7 @@ register = client.comply.transfer_register
 register.list                       # => list of transfer entries
 register.evidence_package           # => signed, anchored evidence package
 
-# Residency posture — where your subjects' data is stored, per country.
+# Residency posture — the legal home of your subjects' data, per country.
 posture = client.comply.residency_posture
 posture.get                         # => per-country posture + assurance status
 posture.evidence_package            # => signed Proof of Residency

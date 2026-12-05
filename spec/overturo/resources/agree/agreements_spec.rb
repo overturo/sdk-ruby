@@ -62,4 +62,29 @@ RSpec.describe Overturo::Resources::Agree::Agreements do
       expect(result.status).to eq("countered")
     end
   end
+
+  # 234 D29 — sending an agreement for signature, against the recorded answers.
+  describe "#send_for_signature" do
+    it "makes an agreement and sends it, answering each signer's reference" do
+      stub = ApiCorpus.stub!("AgreementSendings_create", with_body: true)
+      request = ApiCorpus.request("AgreementSendings_create").fetch("body")
+
+      result = agreements.send_for_signature(**request.transform_keys(&:to_sym))
+
+      expect(stub).to have_been_requested
+      expect(result.status).to eq("active")
+      expect(result.signers.first.reference).to eq(ApiCorpus.body("AgreementSendings_create").dig("agreement", "signers", 0, "reference"))
+    end
+  end
+
+  describe "#send_existing_for_signature" do
+    it "sends an agreement already made, by its id" do
+      stub = ApiCorpus.stub!("AgreementSendings_send_existing")
+
+      result = agreements.send_existing_for_signature("agr_1", tell_signers: false)
+
+      expect(stub).to have_been_requested
+      expect(result.told_by).to eq("organisation")
+    end
+  end
 end

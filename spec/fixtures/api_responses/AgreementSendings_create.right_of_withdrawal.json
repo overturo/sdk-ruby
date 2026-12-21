@@ -1,0 +1,72 @@
+{
+  "operationId": "AgreementSendings_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/agreements/send_for_signature",
+    "headers": {
+      "Authorization": "Bearer ovt_test_token",
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "body": {
+      "application_id": "<PREFIX_ID:1>",
+      "title": "Contract of sale",
+      "text": "Between the shop and the buyer.",
+      "terms": [
+        [
+          "Price",
+          "€1,200"
+        ]
+      ],
+      "signers": [
+        {
+          "email": "corpus@example.com",
+          "given_name": "Camille",
+          "family_name": "Renaud",
+          "right_of_withdrawal": {
+            "applies": true,
+            "contract": "goods",
+            "days": 14,
+            "delivery": "single",
+            "returns": "sent_back_free"
+          }
+        }
+      ],
+      "tell_signers": false
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "agreement": {
+        "id": "<PREFIX_ID:2>",
+        "title": "Contract of sale",
+        "status": "active",
+        "signature_status": "pending",
+        "signers": [
+          {
+            "reference": "<PREFIX_ID:3>",
+            "email": "corpus@example.com",
+            "decision_url": "https://example.com/URL_PLACEHOLDER",
+            "right_of_withdrawal": {
+              "stated": true,
+              "applies": true,
+              "contract": "goods",
+              "days": 14,
+              "delivered_on": null,
+              "last_day": null,
+              "ended_on": null,
+              "url": "https://example.com/URL_PLACEHOLDER"
+            }
+          }
+        ],
+        "already_asked": [],
+        "told_by": "organisation"
+      }
+    }
+  },
+  "document": "4c5018f75e37747f"
+}

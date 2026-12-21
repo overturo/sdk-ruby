@@ -87,4 +87,35 @@ RSpec.describe Overturo::Resources::Agree::Agreements do
       expect(result.told_by).to eq("organisation")
     end
   end
+
+  # 245 — the right to withdraw from a contract, against the recorded answers.
+  describe "the right of withdrawal" do
+    it "is said beside each signer, and answered with the address they withdraw at" do
+      stub = ApiCorpus.stub!("AgreementSendings_create", step: "right_of_withdrawal", with_body: true)
+      request = ApiCorpus.request("AgreementSendings_create", step: "right_of_withdrawal").fetch("body")
+
+      result = agreements.send_for_signature(**request.transform_keys(&:to_sym))
+
+      expect(stub).to have_been_requested
+      right = result.signers.first.right_of_withdrawal
+      expect([right.applies, right.contract, right.days]).to eq([true, "goods", 14])
+      expect(right.url).to start_with("https://")
+    end
+  end
+
+  describe "#record_delivery" do
+    it "says the day, and answers the signer's last day to withdraw" do
+      stub = ApiCorpus.stub!("AgreementDeliveries_create")
+
+      result = agreements.record_delivery("agr_1", "aparticipant_1", delivered_on: Date.new(2026, 1, 1))
+
+      expect(stub).to have_been_requested
+      expect(result.right_of_withdrawal.last_day).to match(/\A\d{4}-\d{2}-\d{2}\z/)
+    end
+
+    it "needs the agreement and the signer" do
+      expect { agreements.record_delivery("", "aparticipant_1", delivered_on: "2026-01-01") }.to raise_error(ArgumentError)
+      expect { agreements.record_delivery("agr_1", nil, delivered_on: "2026-01-01") }.to raise_error(ArgumentError)
+    end
+  end
 end

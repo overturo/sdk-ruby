@@ -1,5 +1,5 @@
 > **Release mirror.** This repository is a read-only snapshot of
-> `overturo` 0.8.0, published from Overturo's main
+> `overturo` 0.9.0, published from Overturo's main
 > development repository. Issues and pull requests are welcome here; accepted
 > changes are ported upstream and appear in the next release snapshot.
 > Security reports: see [SECURITY.md](./SECURITY.md).
@@ -156,6 +156,16 @@ sent = client.agree.agreements.send_for_signature(
   signers: [{email: "camille@example.com", given_name: "Camille", family_name: "Renaud"}]
 )
 sent.signers.first.reference # open it from your page with the browser SDK's signing.open
+
+# The signer bought goods and may withdraw within 14 days of their delivery
+sent = client.agree.agreements.send_for_signature(
+  application_id: "tp_…", title: "Contract of sale", text: "Between the shop and the buyer.",
+  signers: [{email: "camille@example.com",
+             right_of_withdrawal: {applies: true, contract: "goods", days: 14, delivery: "single", returns: "sent_back_free"}}]
+)
+signer = sent.signers.first
+signer.right_of_withdrawal.url # put it behind your own "withdraw from contract here" button
+client.agree.agreements.record_delivery(sent.id, signer.reference, delivered_on: Date.today)
 
 # Agreement negotiation
 client.agree.agreements.propose(title: "Data sharing", counterparty_id: "usr_2")

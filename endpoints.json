@@ -82,6 +82,11 @@
       "resource": "Overturo::Resources::Agree::Agreements"
     },
     {
+      "method": "POST",
+      "path": "/api/v1/agreements/{id}/signers/{reference}/delivery",
+      "resource": "Overturo::Resources::Agree::Agreements"
+    },
+    {
       "method": "GET",
       "path": "/api/v1/anchors/{id}",
       "resource": "Overturo::Resources::Comply::Anchors"

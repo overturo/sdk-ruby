@@ -9,7 +9,14 @@
       "Accept": "application/json"
     },
     "body": {
-      "tell_signers": false
+      "tell_signers": false,
+      "rights_of_withdrawal": [
+        {
+          "reference": "<PREFIX_ID:2>",
+          "applies": false,
+          "reason": "contract_left_out"
+        }
+      ]
     }
   },
   "response": {
@@ -27,7 +34,12 @@
           {
             "reference": "<PREFIX_ID:2>",
             "email": "corpus@example.com",
-            "decision_url": "https://example.com/URL_PLACEHOLDER"
+            "decision_url": "https://example.com/URL_PLACEHOLDER",
+            "right_of_withdrawal": {
+              "stated": true,
+              "applies": false,
+              "reason": "contract_left_out"
+            }
           }
         ],
         "already_asked": [],
@@ -35,5 +47,5 @@
       }
     }
   },
-  "document": "8e526321dfbd4fc2"
+  "document": "4c5018f75e37747f"
 }

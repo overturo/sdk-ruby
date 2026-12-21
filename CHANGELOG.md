@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.0] - 2026-12-21
+
+### Added
+
+- The right to withdraw from a contract. `client.agree.agreements.send_for_signature` takes `right_of_withdrawal` beside each signer, and `send_existing_for_signature` takes `rights_of_withdrawal`, a list by the signer's `reference`: whether it applies, what the contract is about and for how many days, or why it does not apply. It becomes part of the terms the signer signs. The result gives each signer's `right_of_withdrawal`, with the address (`url`) where they withdraw. The answer is required for every signer: without it a sending is refused with the code `right_of_withdrawal_missing`, as an `Overturo::InvalidRequestError` (422), or as an `Overturo::Error` with `http_status` 409 when `send_existing_for_signature` leaves a signer of the agreement unanswered.
+- `client.agree.agreements.record_delivery(id, reference, delivered_on:)`: the day a signer's goods were delivered, from which their days to withdraw are counted. The signer is told by email.
+- `client.agree.agreements.retrieve(id)` answers `took_effect_at` and `withdrawn_at`, and for each signer `right_of_withdrawal` and, for your own agreements, `withdrawals`.
+- A signer of `send_for_signature` may carry `birth_date` and `frame_signing`, which the interface already took.
+
+### Changed
+
+- Vendored corpus refreshed: the new recordings, the two sending calls' recordings with each signer's answer, and every recording under the published description's new digest.
+
 ## [0.8.0] - 2026-12-05
 
 ### Added

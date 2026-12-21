@@ -22,7 +22,11 @@
         {
           "email": "corpus@example.com",
           "given_name": "Camille",
-          "family_name": "Renaud"
+          "family_name": "Renaud",
+          "right_of_withdrawal": {
+            "applies": false,
+            "reason": "contract_left_out"
+          }
         }
       ],
       "tell_signers": false
@@ -43,7 +47,12 @@
           {
             "reference": "<PREFIX_ID:3>",
             "email": "corpus@example.com",
-            "decision_url": "https://example.com/URL_PLACEHOLDER"
+            "decision_url": "https://example.com/URL_PLACEHOLDER",
+            "right_of_withdrawal": {
+              "stated": true,
+              "applies": false,
+              "reason": "contract_left_out"
+            }
           }
         ],
         "already_asked": [],
@@ -51,5 +60,5 @@
       }
     }
   },
-  "document": "8e526321dfbd4fc2"
+  "document": "4c5018f75e37747f"
 }

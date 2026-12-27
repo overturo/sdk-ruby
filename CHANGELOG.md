@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.10.0] - 2026-12-21
+
+### Added
+
+- `client.consent.decisions.discover`: a flow's `wallet_proof` says what is asked and why. Beside `credential_types` and `claim_names` it carries `ask` (`identity`, `over_18` or `over_21`), `sentence` (`text` and `language`: why it is asked, in the organisation's own words) and `ecosystems` (where it may be answered). `credential_types` is now every type of credential that answers the ask for the application today: any one of them answers, and the list can change without a new version of the flow.
+- A signer requirement of `client.agree.agreements.propose` and `send_for_signature` that a wallet answers is `method: "wallet"` with a `declaration` (`ask`, `sentences`, `language`, `ecosystems`, and optionally `ask_version`, `ground`, `channels`). A requirement written with a credential format's method, or with `credential_types`, `claims` or `trusted_issuers`, is refused with the code `signer_requirement_query_retired`.
+
+### Changed
+
+- Vendored corpus refreshed: the flow disclosures of a flow that asks for a wallet proof, and every recording under the published description's new digest.
+
 ## [0.9.0] - 2026-12-21
 
 ### Added

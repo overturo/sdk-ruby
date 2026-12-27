@@ -12,8 +12,14 @@ module Overturo
       # flow can be shown in, each named in itself; a requested locale selects
       # among them, and a flow is never shown in another. A flow that asks the
       # person to prove something from their wallet before the consent carries
-      # `wallet_proof`: the credential types and the claim names asked for; such
-      # a flow is walked on its hosted page, not in an embedded frame.
+      # `wallet_proof`, as its version declares it: `ask` ("identity",
+      # "over_18" or "over_21"), `claim_names` (its details, by name),
+      # `sentence` (`text` and `language`: why it is asked, in the
+      # organisation's own words; show it as text), `ecosystems` (where it may
+      # be answered) and `credential_types` (the types of credential that
+      # answer it for the application today: any one answers, and the list
+      # can change without a new version of the flow). The person takes that
+      # step on the flow's hosted page or in its embedded frame.
       #
       # Publishable-key authenticated: the publishable key (pk_live_… / pk_test_…)
       # is an embed-safe, per-application credential passed EXPLICITLY per call

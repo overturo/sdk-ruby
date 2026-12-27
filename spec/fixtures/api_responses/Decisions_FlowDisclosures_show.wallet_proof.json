@@ -109,10 +109,18 @@
             "family_name",
             "given_name",
             "birth_date"
+          ],
+          "ask": "identity",
+          "sentence": {
+            "text": "To check who you are before you go on.",
+            "language": "en"
+          },
+          "ecosystems": [
+            "eudi"
           ]
         }
       }
     }
   },
-  "document": "4c5018f75e37747f"
+  "document": "9bb4b865b17f8273"
 }
